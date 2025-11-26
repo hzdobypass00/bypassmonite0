@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HZ DO BYPASS 00 — Abrir hack</title>
+  <meta name="description" content="Abrir hack — deep link elegante com fallback." />
+  <style>
+    /* Reset e configurações globais */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+      background: linear-gradient(45deg, #f79c42, #f0617d, #a35bf4);
+      background-size: 400% 400%;
+      animation: gradientBackground 15s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #fff;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    /* Animar fundo */
+    @keyframes gradientBackground {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Container principal */
+    .container {
+      max-width: 650px;
+      width: 100%;
+      padding: 50px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 30px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(20px);
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    h1 {
+      font-size: 48px;
+      color: #fff;
+      text-shadow: 4px 4px 10px rgba(0, 0, 0, 0.6);
+      margin-bottom: 20px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      animation: fadeIn 1.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(-30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    p {
+      font-size: 20px;
+      margin-bottom: 30px;
+      color: #eaeaea;
+      font-weight: 300;
+    }
+
+    button {
+      background-color: #ff0080;
+      color: white;
+      border: none;
+      padding: 18px 36px;
+      font-size: 22px;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255, 0, 128, 0.4);
+      transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      z-index: 1;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    button:hover {
+      background-color: #d4006d;
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(255, 0, 128, 0.6);
+    }
+
+    button:active {
+      transform: translateY(3px);
+    }
+
+    /* Fallback */
+    .fallback {
+      display: none;
+      margin-top: 40px;
+      font-size: 18px;
+      color: #f1f1f1;
+      line-height: 1.5;
+      animation: fadeIn 1s ease-out;
+    }
+
+    .fallback a {
+      color: #ff0080;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .fallback a:hover {
+      color: #d4006d;
+      text-decoration: underline;
+      transform: translateY(-4px);
+    }
+
+    .fallback-container {
+      display: flex;
+      gap: 30px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+
+    .fallback-container a {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 15px 28px;
+      font-size: 16px;
+      color: #fff;
+      border-radius: 20px;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    .fallback-container a:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-6px);
+    }
+
+    .fallback-container a:active {
+      transform: translateY(2px);
+    }
+
+    /* Modal de Download */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 100;
+      transition: opacity 0.5s ease;
+    }
+
+    .modal {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 40px;
+      border-radius: 30px;
+      max-width: 480px;
+      width: 100%;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      color: #fff;
+      text-align: center;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .modal h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .modal p {
+      font-size: 18px;
+      color: #d1d5db;
+      margin-bottom: 24px;
+      font-weight: 300;
+    }
+
+    .modal a {
+      display: inline-block;
+      padding: 15px 30px;
+      margin-top: 10px;
+      background-color: #ff0080;
+      color: white;
+      border-radius: 50px;
+      font-size: 18px;
+      text-decoration: none;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .modal a:hover {
+      background-color: #d4006d;
+      transform: translateY(-6px);
+    }
+
+    .modal button {
+      background: none;
+      border: 2px solid #fff;
+      color: #fff;
+      padding: 10px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+      margin-top: 20px;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .modal button:hover {
+      background-color: #ff0080;
+      color: white;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Abrir hack</h1>
+    <p>NÃO ESQUEÇA DE DESATIVAR O TEMPO DE USO</p>
+    <button id="openButton">Abrir hack</button>
+
+    <!-- Fallback -->
+    <div class="fallback" id="fallbackMessage">
+      <p>O app não foi encontrado. Você pode baixar ou acessar a versão web:</p>
+      <div class="fallback-container">
+        <a href="https://example.com/download" target="_blank">Versão Web</a>
+        <a href="https://play.google.com/store/apps/details?id=com.example.hz" target="_blank">Play Store</a>
+        <a href="https://apps.apple.com/app/id000000000" target="_blank">App Store</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h2>Baixar HZ</h2>
+      <p>Escolha onde baixar o app HZ:</p>
+      <a href="https://play.google.com/store/apps/details?id=com.example.hz" target="_blank">Google Play</a>
+      <a href="https://apps.apple.com/app/id000000000" target="_blank">App Store</a>
+      <button id="closeModal">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    // Elementos
+    const openButton = document.getElementById('openButton');
+    const fallbackMessage = document.getElementById('fallbackMessage');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const closeModal = document.getElementById('closeModal');
+
+    // Lógica para abrir o app com deep link
+    openButton.addEventListener('click', function () {
+      window.location = 'Itwasnotpossibletoopenthisapp.://';
+      setTimeout(function () {
+        fallbackMessage.style.display = 'block';
+      }, 2000); // Espera 2 segundos para verificar se o link não abriu
+    });
+
+    // Fechar o modal
+    closeModal.addEventListener('click', function () {
+      modalBackdrop.style.display = 'none';
+    });
+  </script>
+
+</body>
+</html>
